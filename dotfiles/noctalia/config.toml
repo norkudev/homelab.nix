@@ -1,0 +1,46 @@
+# Noctalia shell settings — installed to ~/.config/noctalia/ (user layer;
+# the nixpkgs 5.5.0 package does not read /etc/xdg/noctalia/ system
+# defaults, only v5.6.0+ does).
+# Precedence: built-in defaults < this file <
+# the GUI-managed ~/.local/state/noctalia/settings.toml (loaded last, wins).
+
+[theme]
+mode = "dark"
+# Generate the palette from the current default wallpaper; it re-resolves
+# automatically whenever the wallpaper changes.
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+# App theming: Noctalia writes its palette into the user configs of the
+# listed built-in templates and re-applies them on every theme change.
+# The GTK templates also sync org.gnome.desktop.interface.color-scheme
+# (prefer-dark here) through dconf — that is the "system is dark" signal
+# Chromium apps (Brave) read to switch their UI and web content
+# (prefers-color-scheme) to dark mode.
+[theme.templates]
+builtin_ids = [
+  "gtk3",
+  "gtk4",
+]
+
+# Screenshot output policy for the built-in capture stack (the
+# `noctalia msg screenshot-*` IPC commands and the bar's screenshot
+# widget). Replaces the old grim/slurp/wl-copy pipeline from the
+# Hyprland config: Noctalia saves the file and puts it on the clipboard
+# itself and sends the "screenshot saved" notification.
+[shell.screenshot]
+save_to_file = true
+directory = "~/Pictures/screenshots"
+# strftime pattern, no extension (one is appended from `format`)
+filename_pattern = "Screenshot-%Y-%m-%d_%H:%M:%S"
+copy_to_clipboard = true
+freeze_screen = true
+format = "png"
+
+[wallpaper]
+enabled = true
+
+[wallpaper.default]
+# Noctalia renders this as the desktop background (layer surface) on all
+# outputs; image from dotfiles/hyprland/wallpapers/wallpaper.jpg
+path = "/etc/xdg/wallpapers/default.jpg"
