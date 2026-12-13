@@ -48,10 +48,6 @@
       btop
       fastfetch
 
-      # Transfer files from phone
-      # (mtpfs was removed from nixpkgs: unmaintained, depends on fuse2)
-      android-tools
-
       # Boot manager
       efibootmgr
 

@@ -7,6 +7,7 @@
       python3
       nodejs
       opencode
+      godot
     ];
 
     # Per-directory environments (hooks into all shells via /etc/direnv)

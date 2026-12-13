@@ -7,8 +7,5 @@
     # Steam + Proton. The module also installs steam-devices-udev-rules and
     # enables hardware.steam-hardware (controller support).
     programs.steam.enable = true;
-
-    # Game engine
-    environment.systemPackages = [ pkgs.godot ];
   };
 }
