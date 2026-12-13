@@ -115,6 +115,19 @@
     boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
     boot.kernelModules = [ "kvm-amd" ];
 
+    # Wi-Fi 7 (802.11be): install the regulatory database and set the LV
+    # domain so the 6 GHz band (5945–6425 MHz) is legal to use here.
+    hardware.wirelessRegulatoryDatabase = true;
+    boot.extraModprobeConfig = ''
+      options cfg80211 ieee80211_regdom="LV"
+    '';
+
+    # Non-redistributable firmware (linux-firmware-nonfree) on top of the
+    # redistributable set: some Wi-Fi 7 NICs (Qualcomm WCN785x / QCN9274,
+    # Broadcom) only ship their firmware there. Drop this if the card is
+    # MediaTek (MT7925) or Intel (BE200) — linux-firmware covers those.
+    hardware.enableAllFirmware = true;
+
     fileSystems."/" =
       { device = "/dev/disk/by-uuid/d13e652d-0fc6-4dfd-a62d-f8a98b0a27de";
         fsType = "ext4";
